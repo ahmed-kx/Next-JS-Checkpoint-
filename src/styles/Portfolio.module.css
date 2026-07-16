@@ -1,0 +1,989 @@
+.ambientBackground {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 18% 8%, rgba(47, 213, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 82% 18%, rgba(247, 176, 73, 0.2), transparent 28%),
+    radial-gradient(circle at 50% 82%, rgba(91, 255, 188, 0.16), transparent 34%),
+    #050807;
+  background-size: 72px 72px, 72px 72px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.ambientBackground::before,
+.ambientBackground::after {
+  content: "";
+  position: absolute;
+  inset: -24%;
+  opacity: 0.7;
+  filter: blur(56px);
+  transform: translate3d(0, 0, 0);
+}
+
+.ambientBackground::before {
+  background:
+    radial-gradient(circle at 28% 24%, rgba(105, 244, 201, 0.2), transparent 22%),
+    radial-gradient(circle at 66% 38%, rgba(93, 131, 255, 0.18), transparent 24%),
+    radial-gradient(circle at 44% 72%, rgba(255, 109, 174, 0.12), transparent 20%);
+  animation: driftBackground 18s ease-in-out infinite alternate;
+}
+
+.ambientBackground::after {
+  background:
+    conic-gradient(from 120deg at 50% 50%, transparent, rgba(255, 255, 255, 0.08), transparent 34%),
+    radial-gradient(circle at 72% 70%, rgba(247, 176, 73, 0.12), transparent 25%);
+  mix-blend-mode: screen;
+  animation: rotateSheen 28s linear infinite;
+}
+
+.page {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.header {
+  position: sticky;
+  top: 16px;
+  z-index: 20;
+  width: min(1120px, calc(100% - 40px));
+  min-height: 70px;
+  margin: 16px auto 0;
+  padding: 10px 12px 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.045)),
+    rgba(5, 8, 10, 0.66);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  animation: navDrop 520ms ease both;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f7fff9;
+  font-weight: 850;
+}
+
+.brand span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #04110d;
+  background: linear-gradient(135deg, #74f9d2 0%, #f8c86b 64%, #ff78b4 100%);
+  box-shadow: 0 14px 32px rgba(103, 248, 205, 0.24), 0 0 0 7px rgba(116, 249, 210, 0.06);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  border: 0;
+}
+
+.nav a {
+  position: relative;
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: rgba(245, 249, 243, 0.76);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #89ffd7, #f8c86b, #ff78b4);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.nav a:hover {
+  color: #fafff8;
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+.nav a:hover::after,
+.activeNavLink::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.activeNavLink {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(142, 255, 215, 0.13), rgba(248, 200, 107, 0.08));
+}
+
+.hero {
+  min-height: calc(100vh - 96px);
+  padding: 80px 0 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+  align-items: center;
+  gap: 46px;
+}
+
+.heroCopy,
+.subHero,
+.contactHero > div:first-child {
+  animation: riseIn 700ms ease both;
+}
+
+.heroCopy h1,
+.subHero h1,
+.contactHero h1 {
+  max-width: 830px;
+  margin: 0;
+  color: #fbfff6;
+  font-size: clamp(3.2rem, 7vw, 6.8rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.heroCopy h1 span,
+.subHero h1 span,
+.contactHero h1 span,
+.sectionHeader h2 span {
+  color: transparent;
+  background: linear-gradient(110deg, #89ffd7 0%, #f8c86b 45%, #ff78b4 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.heroText,
+.subHero p,
+.contactHero p {
+  max-width: 690px;
+  margin: 26px 0 0;
+  color: rgba(245, 249, 243, 0.72);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.8;
+}
+
+.eyebrow {
+  margin: 0 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #8effd7;
+  font-size: 0.76rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.heroActions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 19px;
+  font-weight: 850;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.primaryButton {
+  color: #04110d;
+  background: linear-gradient(135deg, #8effd7, #f8c86b);
+  box-shadow: 0 18px 54px rgba(116, 249, 210, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+  transform: translateY(-3px);
+}
+
+.primaryButton:hover {
+  box-shadow: 0 24px 70px rgba(248, 200, 107, 0.28);
+}
+
+.secondaryButton {
+  color: #fbfff6;
+  border: 0;
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.secondaryButton:hover {
+  background: rgba(142, 255, 215, 0.1);
+}
+
+.techRail {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.techRail span,
+.skillList span,
+.stackBadges small {
+  border: 0;
+  border-radius: 999px;
+  color: #dffff3;
+  background: linear-gradient(135deg, rgba(142, 255, 215, 0.12), rgba(93, 131, 255, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.techRail span {
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  animation: fadeIn 600ms ease both;
+}
+
+.heroVisual {
+  position: relative;
+  display: grid;
+  animation: riseIn 800ms 120ms ease both;
+}
+
+.heroVisual::before {
+  content: "";
+  position: absolute;
+  inset: 12% 2% 2%;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(142, 255, 215, 0.34), transparent 34%),
+    radial-gradient(circle at 76% 72%, rgba(248, 200, 107, 0.28), transparent 30%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  filter: blur(14px);
+  animation: glowPulse 4.8s ease-in-out infinite alternate;
+}
+
+.heroImage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 26px;
+  border: 0;
+  box-shadow: 0 46px 120px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(142, 255, 215, 0.08);
+}
+
+.availability,
+.orbitBadge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 850;
+  backdrop-filter: blur(18px);
+}
+
+.availability {
+  right: 22px;
+  bottom: 58px;
+  max-width: 290px;
+  gap: 10px;
+  padding: 14px 16px;
+  color: #04110d;
+  background: linear-gradient(135deg, #f8c86b, #ffb2ce);
+  box-shadow: 0 22px 58px rgba(248, 200, 107, 0.24);
+}
+
+.orbitBadge {
+  width: 62px;
+  height: 62px;
+  justify-content: center;
+  color: #eafff6;
+  border: 0;
+  background: rgba(8, 12, 14, 0.66);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  animation: floatSoft 4.2s ease-in-out infinite;
+}
+
+.orbitBadge:nth-of-type(2) {
+  left: 6px;
+  top: 18%;
+}
+
+.orbitBadge:nth-of-type(3) {
+  right: 8%;
+  top: 5%;
+  animation-delay: 900ms;
+}
+
+.skillHighlightGrid,
+.serviceGrid,
+.projectGrid,
+.projectGridLarge,
+.contactGrid,
+.aboutGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.skillHighlightGrid {
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: 72px;
+}
+
+.skillHighlightCard,
+.serviceCard,
+.projectCard,
+.profilePanel,
+.skillPanel,
+.timelineItem,
+.contactCard,
+.contactTile {
+  position: relative;
+  border: 0;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(142, 255, 215, 0.11), transparent 36%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.032)),
+    rgba(7, 11, 12, 0.54);
+  box-shadow: 0 28px 78px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.skillHighlightCard::before,
+.serviceCard::before,
+.projectCard::before,
+.profilePanel::before,
+.skillPanel::before,
+.timelineItem::before,
+.contactCard::before,
+.contactTile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 18% 0%, rgba(142, 255, 215, 0.16), transparent 36%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.skillHighlightCard:hover::before,
+.serviceCard:hover::before,
+.projectCard:hover::before,
+.profilePanel:hover::before,
+.skillPanel:hover::before,
+.timelineItem:hover::before,
+.contactCard:hover::before,
+.contactTile:hover::before {
+  opacity: 1;
+}
+
+.skillHighlightCard,
+.serviceCard,
+.projectCard,
+.profilePanel,
+.skillPanel,
+.timelineItem,
+.contactTile {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.skillHighlightCard:hover,
+.serviceCard:hover,
+.projectCard:hover,
+.profilePanel:hover,
+.skillPanel:hover,
+.timelineItem:hover,
+.contactTile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 34px 88px rgba(0, 0, 0, 0.34), 0 0 48px rgba(91, 255, 188, 0.07);
+}
+
+.skillHighlightCard {
+  padding: 26px;
+  animation: fadeIn 650ms ease both;
+}
+
+.skillHighlightCard svg {
+  margin-bottom: 28px;
+  color: #f8c86b;
+  filter: drop-shadow(0 10px 22px rgba(248, 200, 107, 0.2));
+}
+
+.skillHighlightCard strong {
+  display: block;
+  color: transparent;
+  background: linear-gradient(135deg, #f8c86b, #8effd7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  line-height: 1;
+}
+
+.skillHighlightCard span {
+  display: block;
+  margin-top: 14px;
+  color: rgba(245, 249, 243, 0.68);
+  line-height: 1.65;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sectionHeader h2 {
+  max-width: 690px;
+  margin: 0;
+  color: #fbfff6;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.projectGrid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.projectGridLarge {
+  grid-template-columns: repeat(2, 1fr);
+  padding-bottom: 84px;
+}
+
+.projectCard {
+  animation: cardIn 650ms ease both;
+}
+
+.projectCard:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.projectCard:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.projectCard:nth-child(4) {
+  animation-delay: 270ms;
+}
+
+.projectImageWrap {
+  position: relative;
+  aspect-ratio: 1.38;
+  overflow: hidden;
+  background: #101714;
+}
+
+.projectImageWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(4, 8, 7, 0.78));
+  opacity: 0.7;
+  transition: opacity 260ms ease;
+}
+
+.projectImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease, filter 420ms ease;
+}
+
+.projectCard:hover .projectImage {
+  transform: scale(1.06);
+  filter: saturate(1.12) contrast(1.04);
+}
+
+.projectCard:hover .projectImageWrap::after {
+  opacity: 0.42;
+}
+
+.projectBody {
+  min-height: 250px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.projectBody span {
+  color: #8effd7;
+  font-size: 0.74rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.projectBody h3 {
+  margin: 8px 0 0;
+  color: #fbfff6;
+  font-size: 1.5rem;
+}
+
+.projectBody p,
+.serviceCard p,
+.profilePanel p,
+.timelineItem p {
+  margin: 0;
+  color: rgba(245, 249, 243, 0.68);
+  line-height: 1.72;
+}
+
+.projectFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(245, 249, 243, 0.74);
+}
+
+.stackBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stackBadges small {
+  padding: 7px 9px;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.serviceGrid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.serviceCard {
+  min-height: 250px;
+  padding: 28px;
+}
+
+.serviceCard svg,
+.timelineItem svg,
+.contactTile svg,
+.panelTitle svg {
+  color: #f8c86b;
+}
+
+.serviceCard h3 {
+  margin: 30px 0 12px;
+  color: #fbfff6;
+  font-size: 1.36rem;
+}
+
+.subHero {
+  padding: 94px 0 46px;
+}
+
+.aboutGrid {
+  grid-template-columns: 0.85fr 1.15fr;
+  padding: 24px 0 18px;
+}
+
+.profilePanel,
+.skillPanel {
+  padding: 30px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #06100d;
+  background: linear-gradient(135deg, #8effd7, #f8c86b 68%, #ff78b4);
+  box-shadow: 0 20px 54px rgba(142, 255, 215, 0.2);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.profilePanel h2,
+.skillPanel h2 {
+  margin: 22px 0 12px;
+  color: #fbfff6;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panelTitle h2 {
+  margin: 0;
+}
+
+.skillList {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skillList span {
+  padding: 10px 12px;
+  font-weight: 750;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.skillList span:hover {
+  color: #06100d;
+  background: linear-gradient(135deg, #8effd7, #f8c86b);
+  transform: translateY(-2px);
+}
+
+.timeline {
+  display: grid;
+  gap: 16px;
+  padding: 38px 0 84px;
+}
+
+.timelineItem {
+  padding: 25px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+}
+
+.timelineItem span {
+  color: #8effd7;
+  font-weight: 850;
+}
+
+.timelineItem h3 {
+  margin: 4px 0 8px;
+  color: #fbfff6;
+}
+
+.contactHero {
+  min-height: 64vh;
+  padding: 94px 0 54px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  align-items: center;
+  gap: 30px;
+}
+
+.contactCard {
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.contactCard a,
+.contactCard span {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  padding: 12px;
+  color: rgba(245, 249, 243, 0.84);
+  background: rgba(255, 255, 255, 0.065);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.contactCard a:hover {
+  transform: translateX(3px);
+  background: rgba(142, 255, 215, 0.12);
+}
+
+.contactGrid {
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: 88px;
+}
+
+.contactTile {
+  min-height: 176px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contactTile span {
+  color: rgba(245, 249, 243, 0.68);
+}
+
+.contactTile strong {
+  color: #fbfff6;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  width: min(1180px, calc(100% - 40px));
+  min-height: 92px;
+  margin: 0 auto;
+  padding: 24px 0 38px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  color: rgba(245, 249, 243, 0.58);
+}
+
+.footerLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.footerLinks a {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0;
+  color: #f5f9f3;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.footerLinks a:hover {
+  transform: translateY(-2px);
+  background: rgba(142, 255, 215, 0.12);
+}
+
+@keyframes driftBackground {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 3%, 0) scale(1.04);
+  }
+}
+
+@keyframes rotateSheen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientBackground::before,
+  .ambientBackground::after,
+  .header,
+  .heroCopy,
+  .subHero,
+  .contactHero > div:first-child,
+  .heroVisual,
+  .orbitBadge,
+  .projectCard,
+  .skillHighlightCard,
+  .techRail span {
+    animation: none;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .projectImage,
+  .skillHighlightCard,
+  .serviceCard,
+  .projectCard,
+  .profilePanel,
+  .skillPanel,
+  .timelineItem,
+  .contactTile {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .contactHero,
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 58px;
+  }
+
+  .heroVisual {
+    min-height: auto;
+  }
+
+  .projectGrid,
+  .serviceGrid,
+  .projectGridLarge,
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHeader {
+    display: block;
+  }
+}
+
+@media (max-width: 680px) {
+  .page,
+  .header,
+  .footer {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .header,
+  .footer,
+  .heroActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header {
+    top: 10px;
+    padding: 12px;
+    border-radius: 28px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .nav {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+  }
+
+  .nav a,
+  .primaryButton,
+  .secondaryButton {
+    text-align: center;
+  }
+
+  .nav a {
+    flex: 1 1 42%;
+    min-width: 118px;
+  }
+
+  .heroCopy h1,
+  .subHero h1,
+  .contactHero h1 {
+    font-size: clamp(2.75rem, 14vw, 3.45rem);
+    line-height: 0.96;
+  }
+
+  .heroText,
+  .subHero p,
+  .contactHero p {
+    font-size: 1rem;
+  }
+
+  .skillHighlightGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .availability {
+    position: static;
+    margin-top: 12px;
+    max-width: none;
+  }
+
+  .orbitBadge {
+    display: none;
+  }
+
+  .projectBody,
+  .serviceCard,
+  .profilePanel,
+  .skillPanel,
+  .timelineItem,
+  .contactTile {
+    padding: 20px;
+  }
+}
