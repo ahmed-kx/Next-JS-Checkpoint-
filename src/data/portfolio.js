@@ -44,7 +44,7 @@ export const projects = [
       "A premium personal brand site designed around large visuals, confident spacing, and memorable motion-ready sections.",
     stack: ["React", "Next Image", "Design System"],
     image: "/portfolio-command-center.png",
-    alt: "Premium portfolio interface displayed in a cinematic workspace",
+    alt: "Premium portfolio interface displayed in a cinematic Workspace",
   },
   {
     title: "Pulse Commerce",
